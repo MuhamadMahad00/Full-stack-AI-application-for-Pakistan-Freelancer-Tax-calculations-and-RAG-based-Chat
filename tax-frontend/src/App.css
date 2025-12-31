@@ -1,0 +1,153 @@
+:root {
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --primary: #8b5cf6;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+  display: grid;
+  grid-template-columns: 260px 1fr 340px;
+  /* History | Chat | Tax */
+  height: 100vh;
+}
+
+/* History */
+.history-panel {
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.history-item {
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.history-item:hover {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Chat */
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-dark);
+  height: 100vh;
+  /* Force full height */
+  overflow: hidden;
+  /* Prevent double scrollbars */
+  min-width: 0;
+  /* Flexbox trick */
+}
+
+.chat-header {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  /* Header stays fixed */
+}
+
+.messages-area {
+  flex: 1 1 auto;
+  /* Grow and shrink */
+  overflow-y: auto;
+  padding: 1.5rem;
+  min-height: 0;
+  /* Crucial for scrolling inside flex */
+}
+
+.bubble-user {
+  background: var(--primary);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem 1rem 0 1rem;
+  max-width: 80%;
+  margin-left: auto;
+  margin-bottom: 1rem;
+}
+
+.bubble-ai {
+  background: var(--bg-card);
+  padding: 1rem;
+  border-radius: 0 1rem 1rem 1rem;
+  border: 1px solid var(--border);
+  max-width: 90%;
+  margin-bottom: 1rem;
+}
+
+/* Sources */
+.source-card {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  border-left: 2px solid var(--primary);
+}
+
+/* Input */
+.input-area {
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.chat-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+}
+
+/* Tax Panel */
+.tax-panel {
+  background: var(--bg-card);
+  border-left: 1px solid var(--border);
+  padding: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+  color: white;
+  border-radius: 0.3rem;
+}
+
+.calc-btn {
+  width: 100%;
+  background: var(--gradient);
+  border: none;
+  padding: 0.75rem;
+  color: white;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
